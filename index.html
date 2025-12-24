@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md. Wahiduzzaman Nayem | Business Analyst Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tilt.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#0f172a',
+                        card: '#1e293b',
+                        accent: '#38bdf8', /* Sky Blue */
+                        secondary: '#818cf8', /* Indigo */
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 7s ease-in-out 2s infinite',
+                        'shine': 'shine 1.5s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        shine: {
+                            '100%': { left: '125%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #020617;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            cursor: none;
+            transition: background-color 0.3s, color 0.3s;
+            /* Anti-aliasing for sharper text */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* --- LIGHT MODE FIXES --- */
+        html:not(.dark) body {
+            background-color: #f0f9ff;
+            color: #0f172a;
+        }
+        
+        html:not(.dark) .text-gradient {
+            background: linear-gradient(to right, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- LOADER --- */
+        #loader-wrapper {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999;
+            background-color: #020617; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            transition: transform 0.8s cubic-bezier(0.8, 0, 0.2, 1);
+        }
+        html:not(.dark) #loader-wrapper { background-color: #f8fafc; }
+
+        .loader-bar-bg {
+            width: 200px; height: 2px; background: rgba(148, 163, 184, 0.2);
+            border-radius: 4px; margin-top: 20px; overflow: hidden;
+        }
+        .loader-bar-fill {
+            height: 100%; width: 0%; background: #38bdf8;
+            box-shadow: 0 0 10px #38bdf8;
+            transition: width 2.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* --- CURSOR --- */
+        .cursor-dot, .cursor-outline {
+            position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+            border-radius: 50%; z-index: 9999; pointer-events: none;
+        }
+        .cursor-dot { width: 8px; height: 8px; background-color: #38bdf8; }
+        .cursor-outline {
+            width: 40px; height: 40px; border: 1px solid rgba(56, 189, 248, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
+        }
+        html:not(.dark) .cursor-outline { border-color: rgba(79, 70, 229, 0.4); }
+        html:not(.dark) .cursor-dot { background-color: #4f46e5; }
+
+        /* --- BENTO CARD (Fixed Blurriness) --- */
+        .bento-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            
+            /* Anti-blur fixes for transforms */
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            -webkit-font-smoothing: subpixel-antialiased;
+        }
+        .bento-card:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.08);
+        }
+        html:not(.dark) .bento-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        html:not(.dark) .bento-card:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 20px 50px -15px rgba(99, 102, 241, 0.15);
+            transform: translateY(-2px) translateZ(0); /* Keep translateZ for sharpness */
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Highlighted Name Style */
+        .name-highlight {
+            background: linear-gradient(to right, #22d3ee, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        /* --- ACTIVE NAVBAR LINK --- */
+        .nav-link { position: relative; transition: color 0.3s ease; }
+        .nav-link.active { color: #38bdf8; font-weight: 600; }
+        html:not(.dark) .nav-link.active { color: #4f46e5; }
+        .nav-link.active::after {
+            content: ''; position: absolute; bottom: -4px; left: 50%;
+            transform: translateX(-50%); width: 4px; height: 4px;
+            background-color: currentColor; border-radius: 50%;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .timeline-line-gradient { background: linear-gradient(to bottom, #22d3ee, #8b5cf6, transparent); }
+        ul.cv-list li { position: relative; padding-left: 1.5rem; margin-bottom: 0.65rem; }
+        ul.cv-list li::before { content: "▹"; position: absolute; left: 0; color: #38bdf8; font-weight: bold; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 10px; border: 2px solid transparent; background-clip: content-box; }
+        ::-webkit-scrollbar-thumb:hover { background-color: #64748b; }
+        
+        html:not(.dark) ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+        html:not(.dark) ::-webkit-scrollbar-thumb:hover { background-color: #94a3b8; }
+    </style>
+</head>
+<body class="loading">
+
+    <!-- LOADER -->
+    <div id="loader-wrapper">
+        <div class="text-4xl font-display font-bold text-slate-900 dark:text-white mb-2 animate-pulse">
+            N<span class="text-accent">.</span>
+        </div>
+        <div id="loader-text" class="text-xs font-mono text-accent tracking-widest uppercase mb-1">Initializing...</div>
+        <div id="loader-percent" class="text-4xl font-display font-bold text-slate-700 dark:text-slate-400">0%</div>
+        <div class="loader-bar-bg"><div id="loader-progress" class="loader-bar-fill"></div></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Back to Top -->
+    <button id="backToTop" onclick="scrollToTop()" class="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-40 p-3 md:p-4 rounded-full bg-accent text-white shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 hover:scale-110">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Background Glow -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="hidden dark:block">
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-indigo-900/20 rounded-full blur-3xl mix-blend-screen animate-blob"></div>
+            <div class="absolute top-0 right-1/4 w-96 h-96 bg-sky-900/20 rounded-full blur-3xl mix-blend-screen animate-blob animation-delay-2000"></div>
+            <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-purple-900/20 rounded-full blur-3xl mix-blend-screen animate-blob animation-delay-4000"></div>
+        </div>
+        <div class="block dark:hidden">
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-indigo-200/40 rounded-full blur-3xl mix-blend-multiply animate-blob"></div>
+            <div class="absolute top-0 right-1/4 w-96 h-96 bg-sky-200/40 rounded-full blur-3xl mix-blend-multiply animate-blob animation-delay-2000"></div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300 backdrop-blur-md border-b border-white/5 bg-white/80 dark:bg-slate-950/50" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-16 md:h-20 flex items-center justify-between">
+            <a href="#" class="text-2xl font-display font-bold tracking-tighter text-slate-900 dark:text-white">
+                N<span class="text-accent">.</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#projects" class="nav-link">Domain</a>
+                <a href="#education" class="nav-link">Education</a>
+            </div>
+
+            <div class="hidden md:flex items-center gap-4">
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" class="relative w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-yellow-400 hover:scale-110 transition-transform overflow-hidden">
+                    <i class="fas fa-sun absolute transition-all duration-500 rotate-0 scale-100 opacity-100 dark:-rotate-90 dark:scale-0 dark:opacity-0"></i>
+                    <i class="fas fa-moon absolute transition-all duration-500 rotate-90 scale-0 opacity-0 dark:rotate-0 dark:scale-100 dark:opacity-100"></i>
+                </button>
+                <a href="#contact" class="px-5 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-950 rounded-full font-semibold text-sm hover:opacity-90 transition-opacity shadow-md">Contact</a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <div class="flex items-center gap-4 md:hidden">
+                <button onclick="toggleTheme()" class="relative w-8 h-8 flex items-center justify-center text-xl text-slate-700 dark:text-yellow-400">
+                     <i class="fas fa-sun absolute transition-all duration-300 dark:opacity-0 dark:scale-50"></i>
+                     <i class="fas fa-moon absolute transition-all duration-300 opacity-0 scale-50 dark:opacity-100 dark:scale-100"></i>
+                </button>
+                <button onclick="toggleMobileMenu()" class="text-2xl text-slate-900 dark:text-white p-2">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden absolute top-16 left-0 w-full bg-white dark:bg-slate-950 border-b border-gray-200 dark:border-slate-800 shadow-xl py-6 px-6 md:hidden flex-col gap-6 z-40">
+            <a href="#about" onclick="toggleMobileMenu()" class="text-lg font-medium text-slate-700 dark:text-slate-300 border-b border-gray-100 dark:border-slate-800 pb-2">About</a>
+            <a href="#skills" onclick="toggleMobileMenu()" class="text-lg font-medium text-slate-700 dark:text-slate-300 border-b border-gray-100 dark:border-slate-800 pb-2">Skills</a>
+            <a href="#experience" onclick="toggleMobileMenu()" class="text-lg font-medium text-slate-700 dark:text-slate-300 border-b border-gray-100 dark:border-slate-800 pb-2">Experience</a>
+            <a href="#projects" onclick="toggleMobileMenu()" class="text-lg font-medium text-slate-700 dark:text-slate-300 border-b border-gray-100 dark:border-slate-800 pb-2">Domain Knowledge</a>
+            <a href="#education" onclick="toggleMobileMenu()" class="text-lg font-medium text-slate-700 dark:text-slate-300 border-b border-gray-100 dark:border-slate-800 pb-2">Education</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="text-accent font-bold text-lg mt-2">Contact Me</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="pt-28 md:pt-32 pb-16 px-6 min-h-screen flex flex-col justify-center relative">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            
+            <div class="space-y-8 text-center lg:text-left z-10">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-700 text-accent text-xs font-mono tracking-wide">
+                    <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                    OPEN TO WORK
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-7xl font-display font-bold leading-tight text-slate-900 dark:text-white">
+                    Bridging Business & <br>
+                    <span class="text-gradient">Technical Reality.</span>
+                </h1>
+                
+                <div class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                    I'm <br class="md:hidden">
+                    <span class="name-highlight">Md. Wahiduzzaman Nayem</span>. <br>
+                    I translate complex business needs into clear Functional Specifications (SRS, BRD) and optimize processes for E-commerce, ERP, and HRIS platforms.
+                </div>
+
+                <!-- BUTTONS GROUP -->
+                <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                    <!-- ANIMATED DOWNLOAD CV BUTTON -->
+                    <a href="Resume of Md. Wahiduzzaman Nayem.pdf" download class="relative group px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold rounded-xl flex items-center gap-2 overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-transparent dark:border-slate-200">
+                        <!-- Shine Effect -->
+                        <div class="absolute top-0 -left-[100%] w-full h-full bg-gradient-to-r from-transparent via-white/20 dark:via-slate-900/10 to-transparent transform -skew-x-12 transition-all duration-700 group-hover:left-[100%]"></div>
+                        <i class="fas fa-file-download transition-transform duration-300 group-hover:translate-y-1 group-hover:text-accent"></i>
+                        <span class="relative z-10">Download CV</span>
+                    </a>
+                    
+                    <!-- LINKEDIN BUTTON -->
+                    <a href="https://www.linkedin.com/in/nayemwahid/" target="_blank" class="px-8 py-4 border border-slate-300 dark:border-slate-700 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 text-slate-900 dark:text-white font-semibold">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-200 dark:border-slate-800">
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-display font-bold text-slate-900 dark:text-white">2+</h3>
+                        <p class="text-[10px] md:text-xs text-slate-500 uppercase tracking-wider">Years Exp</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-display font-bold text-slate-900 dark:text-white">10+</h3>
+                        <p class="text-[10px] md:text-xs text-slate-500 uppercase tracking-wider">Projects</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl md:text-2xl font-display font-bold text-slate-900 dark:text-white">100%</h3>
+                        <p class="text-[10px] md:text-xs text-slate-500 uppercase tracking-wider">Commitment</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Visual -->
+            <div class="hidden lg:block relative h-[500px] perspective-1000">
+                <!-- Code Icon -->
+                <div class="absolute top-10 right-20 w-16 h-16 rounded-full border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center animate-float shadow-lg">
+                    <i class="fas fa-code text-xl"></i>
+                </div>
+                
+                <!-- Documentation -->
+                <div class="bento-card absolute top-1/4 right-0 w-64 p-4 z-10 opacity-90 scale-90 animate-float-delayed bg-white dark:bg-slate-800">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-mono uppercase tracking-wider text-indigo-400 font-bold">DOCUMENTATION</span>
+                        <i class="fas fa-file-alt text-indigo-400"></i>
+                    </div>
+                    <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                        <div class="bg-indigo-500 w-3/4 h-full rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- Stakeholders -->
+                <div class="bento-card absolute bottom-1/4 left-0 w-56 p-4 z-10 opacity-90 scale-90 animate-float bg-white dark:bg-slate-800">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">STAKEHOLDERS</span>
+                        <div class="flex -space-x-2">
+                            <div class="w-7 h-7 rounded-full bg-slate-300 dark:bg-slate-400 border-2 border-white dark:border-slate-800"></div>
+                            <div class="w-7 h-7 rounded-full bg-slate-400 dark:bg-slate-500 border-2 border-white dark:border-slate-800"></div>
+                            <div class="w-7 h-7 rounded-full bg-slate-500 dark:bg-slate-600 border-2 border-white dark:border-slate-800"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Card WITH PHOTO -->
+                <div class="bento-card absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 p-6 z-20 bg-white dark:bg-slate-800" data-tilt data-tilt-max="10">
+                    <div class="flex items-center gap-4 mb-5">
+                        <!-- PROFILE PICTURE REPLACEMENT -->
+                        <div class="w-16 h-16 rounded-full p-0.5 bg-gradient-to-br from-cyan-400 to-indigo-600 shadow-lg shadow-indigo-500/30 flex-shrink-0">
+                            <!-- !!! IMPORTANT: Make sure to save your image as 'profile.png' in the same folder !!! -->
+                            <img src="C:\Users\TN-99356\Downloads\MWNOFFICIAL-FINAL\Profile.png" alt="Md. Wahiduzzaman Nayem" class="w-full h-full object-cover object-top rounded-full border-2 border-slate-900 bg-slate-800">
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-bold text-slate-900 dark:text-white text-lg">Business Analyst</h4>
+                            <p class="text-xs text-slate-500 font-medium">Efficiency Expert</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full w-full"></div>
+                        <div class="h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full w-5/6"></div>
+                        <div class="mt-5 flex gap-2">
+                            <span class="px-3 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-teal-600 dark:text-teal-400 shadow-sm border border-slate-200 dark:border-transparent">SRS</span>
+                            <span class="px-3 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-purple-600 dark:text-purple-400 shadow-sm border border-slate-200 dark:border-transparent">UAT</span>
+                            <span class="px-3 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-green-600 dark:text-green-400 shadow-sm border border-slate-200 dark:border-transparent">Agile</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16 md:py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-display font-bold mb-12 text-center text-slate-900 dark:text-white">
+                Skills & <span class="text-gradient">Arsenal</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bento-card md:col-span-2 md:row-span-2 p-6 md:p-8">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-2xl mb-4 md:mb-6">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-2 text-slate-900 dark:text-white">Business Analysis</h3>
+                    <p class="text-slate-500 text-sm mb-4">Core competencies in analysis and design.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-sm text-slate-600 dark:text-slate-300">
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span> Requirement Analysis</div>
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span> BRD, SRS, FRD</div>
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span> User Stories & CR</div>
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span> Process Flow Diagram</div>
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span> Gap Analysis</div>
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span> Stakeholder Mgmt</div>
+                        <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span> Wireframing</div>
+                    </div>
+                </div>
+
+                <div class="bento-card md:col-span-2 p-6">
+                    <h3 class="text-lg font-bold mb-4 flex items-center gap-2 text-slate-900 dark:text-white">
+                        <i class="fas fa-tools text-accent"></i> Technical Tools
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">MS Word/Docs</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">Excel/Sheets</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">Draw.io</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">Lucidchart</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">Adobe XD</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">Redmine/Jira</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">SQL (Basic)</span>
+                    </div>
+                </div>
+
+                <div class="bento-card p-6 flex flex-col justify-center text-center">
+                    <div class="text-3xl text-emerald-500 mb-2"><i class="fas fa-brain"></i></div>
+                    <h3 class="font-bold text-slate-900 dark:text-white">Soft Skills</h3>
+                    <p class="text-xs text-slate-500 mt-2">Critical Thinking, Problem Solving</p>
+                </div>
+                
+                <div class="bento-card p-6 flex flex-col justify-center text-center">
+                    <div class="text-3xl text-amber-500 mb-2"><i class="fas fa-comments"></i></div>
+                    <h3 class="font-bold text-slate-900 dark:text-white">Communication</h3>
+                    <p class="text-xs text-slate-500 mt-2">Documentation & Leadership</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-5xl font-display font-bold mb-20 text-center text-slate-900 dark:text-white">
+                Professional <span class="text-blue-500">Journey</span>
+            </h2>
+            
+            <div class="relative">
+                <div class="absolute left-6 md:left-1/2 top-0 bottom-0 w-0.5 timeline-line-gradient transform md:-translate-x-1/2"></div>
+
+                <!-- ITEM 1 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between mb-24">
+                    <div class="w-full md:w-5/12 pl-12 md:pl-0 md:pr-16 text-left md:text-right mb-6 md:mb-0">
+                        <h3 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">Junior Business Analyst</h3>
+                        <p class="text-cyan-600 dark:text-cyan-400 font-medium text-lg">TechnoNext Software Limited</p>
+                        <p class="text-slate-500 mt-1">Jun 2024 - Present</p>
+                    </div>
+                    <div class="absolute left-6 md:left-1/2 w-3 h-3 bg-cyan-400 rounded-full shadow-[0_0_10px_#22d3ee] transform -translate-x-1/2 z-10 top-0 md:top-6 ring-4 ring-white dark:ring-0"></div>
+                    <div class="w-full md:w-5/12 pl-12 md:pl-16">
+                        <div class="bento-card p-8">
+                            <ul class="space-y-4 text-slate-600 dark:text-slate-300 text-sm md:text-base leading-relaxed">
+                                <li class="flex gap-3"><i class="fas fa-check text-cyan-500 dark:text-cyan-400 mt-1"></i><span>Designed solutions for CartUp, ERP, Payroll & HRIS.</span></li>
+                                <li class="flex gap-3"><i class="fas fa-check text-cyan-500 dark:text-cyan-400 mt-1"></i><span>Reduced rework through accurate SRS & User Story preparation.</span></li>
+                                <li class="flex gap-3"><i class="fas fa-check text-cyan-500 dark:text-cyan-400 mt-1"></i><span>Coordinated with QA, Dev, and UI/UX teams.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ITEM 2 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between">
+                    <div class="w-full md:w-5/12 pl-12 md:pl-0 md:pr-16 order-2 md:order-1">
+                        <div class="bento-card p-8">
+                            <ul class="space-y-4 text-slate-600 dark:text-slate-300 text-sm md:text-base leading-relaxed text-left md:text-right">
+                                <li class="flex flex-row md:flex-row-reverse gap-3"><i class="fas fa-check text-cyan-500 dark:text-cyan-400 mt-1"></i><span>Assisted in requirements for Foodi & Meditrip.</span></li>
+                                <li class="flex flex-row md:flex-row-reverse gap-3"><i class="fas fa-check text-cyan-500 dark:text-cyan-400 mt-1"></i><span>Contributed to process flows & documentation.</span></li>
+                                <li class="flex flex-row md:flex-row-reverse gap-3"><i class="fas fa-check text-cyan-500 dark:text-cyan-400 mt-1"></i><span>Supported UAT and end-user training.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="absolute left-6 md:left-1/2 w-3 h-3 bg-purple-500 rounded-full shadow-[0_0_10px_#a855f7] transform -translate-x-1/2 z-10 order-1 md:order-2 top-0 md:top-6 ring-4 ring-white dark:ring-0"></div>
+                    <div class="w-full md:w-5/12 pl-12 md:pl-16 order-1 md:order-3 text-left mb-6 md:mb-0">
+                        <h3 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">Intern Business Analyst</h3>
+                        <p class="text-indigo-600 dark:text-secondary font-medium text-lg">TechnoNext Software Limited</p>
+                        <p class="text-slate-500 mt-1">Feb 2024 - May 2024</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Domain Knowledge -->
+    <section id="projects" class="py-16 md:py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-display font-bold mb-12 text-center text-slate-900 dark:text-white">
+                Domain <span class="text-gradient">Knowledge</span>
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bento-card p-6 flex flex-col h-full group hover:-translate-y-2">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 bg-orange-100 dark:bg-orange-900/30 text-orange-500 rounded-full flex items-center justify-center"><i class="fas fa-shopping-cart"></i></div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">E-Commerce</h3>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">CartUp Platform: Checkout flows, Inventory logic.</p>
+                </div>
+                <div class="bento-card p-6 flex flex-col h-full group hover:-translate-y-2">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 text-blue-500 rounded-full flex items-center justify-center"><i class="fas fa-users-cog"></i></div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">HRIS & Payroll</h3>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">Employee management, Salary processing automation.</p>
+                </div>
+                <div class="bento-card p-6 flex flex-col h-full group hover:-translate-y-2">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 bg-green-100 dark:bg-green-900/30 text-green-500 rounded-full flex items-center justify-center"><i class="fas fa-truck-loading"></i></div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">ERP & Logistics</h3>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">B2C Logistics, Supply chain optimization.</p>
+                </div>
+                 <div class="bento-card p-6 flex flex-col h-full group hover:-translate-y-2">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 text-purple-500 rounded-full flex items-center justify-center"><i class="fas fa-layer-group"></i></div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">CMS & ATS</h3>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">Content management & Tracking systems.</p>
+                </div>
+                 <div class="bento-card p-6 flex flex-col h-full group hover:-translate-y-2">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 bg-pink-100 dark:bg-pink-900/30 text-pink-500 rounded-full flex items-center justify-center"><i class="fas fa-handshake"></i></div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">CRM</h3>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">Customer Relationship Management workflows.</p>
+                </div>
+                 <div class="bento-card p-6 flex flex-col h-full group hover:-translate-y-2">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 bg-red-100 dark:bg-red-900/30 text-red-500 rounded-full flex items-center justify-center"><i class="fas fa-utensils"></i></div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Food & Travel</h3>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">Foodi & Meditrip platform analysis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION & AWARDS -->
+    <section id="education" class="py-16 md:py-24 px-6 bg-slate-100/50 dark:bg-slate-900/30">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-display font-bold mb-12 text-center text-slate-900 dark:text-white">
+                Education & <span class="text-amber-500">Honors</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Education Column -->
+                <div class="space-y-6">
+                     <h3 class="text-2xl font-bold text-slate-800 dark:text-slate-200 mb-6 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-indigo-500/20 text-indigo-500 flex items-center justify-center text-sm"><i class="fas fa-graduation-cap"></i></span>
+                        Academic Journey
+                    </h3>
+                    
+                    <div class="bento-card p-6 border-l-4 border-l-indigo-500">
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white">MBA (Professional)</h4>
+                        <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Bangladesh University of Professionals</p>
+                        <p class="text-xs text-slate-400 mt-2"><i class="far fa-calendar-alt mr-2"></i> Sept 2025 - Ongoing</p>
+                    </div>
+
+                    <div class="bento-card p-6 border-l-4 border-l-blue-500">
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white">B.Sc. in Software Engineering</h4>
+                        <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Daffodil International University</p>
+                        <p class="text-xs text-slate-400 mt-2">Major in Data Science | 2020 - 2024</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bento-card p-4 border-l-4 border-l-slate-400">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-sm">HSC (Science)</h4>
+                            <p class="text-xs text-slate-500 mt-1">Cumilla Model College</p>
+                            <p class="text-[10px] text-slate-400 mt-1">2017 - 2019</p>
+                        </div>
+                        <div class="bento-card p-4 border-l-4 border-l-slate-400">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-sm">SSC (Science)</h4>
+                            <p class="text-xs text-slate-500 mt-1">A. Malek Institution</p>
+                            <p class="text-[10px] text-slate-400 mt-1">2012 - 2017</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Awards Column -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-slate-800 dark:text-slate-200 mb-6 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-amber-500/20 text-amber-500 flex items-center justify-center text-sm"><i class="fas fa-trophy"></i></span>
+                        Awards & Certs
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bento-card p-5 flex flex-col justify-center gap-3 hover:-translate-y-1">
+                            <div class="w-10 h-10 rounded-full bg-amber-500 text-slate-900 flex items-center justify-center text-lg shadow-lg shadow-amber-500/20"><i class="fas fa-award"></i></div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white">Global Finalist</h4>
+                                <p class="text-xs text-slate-500">NASA Space Apps 2023</p>
+                            </div>
+                        </div>
+
+                        <div class="bento-card p-5 flex flex-col justify-center gap-3 hover:-translate-y-1">
+                            <div class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 text-amber-500 flex items-center justify-center text-lg"><i class="fas fa-medal"></i></div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white">Regional Champ</h4>
+                                <p class="text-xs text-slate-500">NASA Space Apps 2022</p>
+                            </div>
+                        </div>
+
+                        <div class="bento-card p-5 flex flex-col justify-center gap-3 hover:-translate-y-1">
+                            <div class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 text-blue-500 flex items-center justify-center text-lg"><i class="fas fa-file-contract"></i></div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white">Conflict Mgmt.</h4>
+                                <p class="text-xs text-slate-500">HRDI (2020)</p>
+                            </div>
+                        </div>
+
+                        <div class="bento-card p-5 flex flex-col justify-center gap-3 hover:-translate-y-1">
+                            <div class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 text-blue-500 flex items-center justify-center text-lg"><i class="fas fa-users"></i></div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white">Youth Leadership</h4>
+                                <p class="text-xs text-slate-500">USAID (2020)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Endorsed By (References) -->
+    <section id="endorsements" class="py-16 md:py-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-display font-bold mb-12 text-center text-slate-900 dark:text-white">Endorsed <span class="text-gradient">By</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bento-card p-8 flex flex-col items-center text-center hover:scale-105 transition-transform">
+                    <div class="w-16 h-16 rounded-full bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center text-2xl text-indigo-600 dark:text-indigo-400 mb-4">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Farzana Islam</h3>
+                    <p class="text-accent text-sm font-medium mb-4">Lead Business Analyst, TSL</p>
+                    <a href="mailto:farzana.islam@technonext.com" class="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs hover:bg-accent hover:text-white transition-colors break-all">
+                        <i class="fas fa-envelope mr-2"></i> farzana.islam@technonext.com
+                    </a>
+                </div>
+                <div class="bento-card p-8 flex flex-col items-center text-center hover:scale-105 transition-transform">
+                    <div class="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center text-2xl text-emerald-600 dark:text-emerald-400 mb-4">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Md. Shohel Arman</h3>
+                    <p class="text-accent text-sm font-medium mb-4">Assistant Professor, Dept. of SWE, DIU</p>
+                    <a href="mailto:arman.swe@diu.edu.bd" class="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs hover:bg-emerald-500 hover:text-white transition-colors break-all">
+                        <i class="fas fa-envelope mr-2"></i> arman.swe@diu.edu.bd
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="py-16 md:py-20 px-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="text-3xl md:text-5xl font-display font-bold mb-6 text-slate-900 dark:text-white">Ready to <span class="text-gradient">Optimize?</span></h2>
+            <p class="text-slate-600 dark:text-slate-400 mb-10 text-sm md:text-base">Available for Requirement Analysis, Documentation, and Product roles.</p>
+            
+            <a href="mailto:nayemwahid05@gmail.com" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-4 md:px-10 md:py-5 bg-slate-900 dark:bg-white text-white dark:text-slate-950 rounded-full font-bold text-sm md:text-lg hover:scale-105 transition-transform break-all">
+                <i class="fas fa-paper-plane"></i> nayemwahid05@gmail.com
+            </a>
+
+            <div class="mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500">
+                <p>&copy; 2025 Md. Wahiduzzaman Nayem.</p>
+                <div class="mt-4 md:mt-0 space-x-6">
+                    <!-- <a href="#" class="hover:text-accent transition">Portfolio</a> -->
+                    <a href="https://discordapp.com/users/674624336820174860" class="hover:text-accent transition">Discord</a>
+                    <a href="https://www.linkedin.com/in/nayemwahid/" class="hover:text-accent transition">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // LOADER Logic
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader-wrapper');
+            const bar = document.getElementById('loader-progress');
+            const percentText = document.getElementById('loader-percent');
+            const statusText = document.getElementById('loader-text');
+            const messages = ["Initializing...", "Loading Assets...", "Processing...", "Ready"];
+            
+            setTimeout(() => { bar.style.width = '100%'; }, 100);
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 5) + 1;
+                if(progress > 20) statusText.innerText = messages[1];
+                if(progress > 50) statusText.innerText = messages[2];
+                if(progress > 80) statusText.innerText = messages[3];
+
+                if (progress >= 100) {
+                    progress = 100; percentText.innerText = "100%"; clearInterval(interval);
+                    setTimeout(() => {
+                        loader.style.transform = 'translateY(-100%)';
+                        document.body.classList.remove('loading');
+                    }, 500);
+                } else { percentText.innerText = progress + "%"; }
+            }, 30);
+        });
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden'); menu.classList.toggle('flex');
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark'); localStorage.theme = 'light';
+            } else {
+                html.classList.add('dark'); localStorage.theme = 'dark';
+            }
+        }
+        if (localStorage.theme === 'light') document.documentElement.classList.remove('dark');
+        else document.documentElement.classList.add('dark');
+
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        window.addEventListener('mousemove', (e) => {
+            cursorDot.style.left = `${e.clientX}px`; cursorDot.style.top = `${e.clientY}px`;
+            cursorOutline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 500, fill: "forwards" });
+        });
+
+        document.querySelectorAll('a, button, .bento-card').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorOutline.style.width = '60px'; cursorOutline.style.height = '60px';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorOutline.style.width = '40px'; cursorOutline.style.height = '40px';
+            });
+        });
+
+        // Fixed Scroll Spy Logic
+        const backToTopBtn = document.getElementById('backToTop');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section');
+
+        window.onscroll = function() {
+            if (window.scrollY > 300) backToTopBtn.classList.remove('opacity-0', 'translate-y-20');
+            else backToTopBtn.classList.add('opacity-0', 'translate-y-20');
+
+            let current = '';
+            sections.forEach(section => {
+                if (window.scrollY >= (section.offsetTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        };
+
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+        VanillaTilt.init(document.querySelectorAll(".bento-card"), { max: 5, speed: 400, glare: true, "max-glare": 0.1 });
+    </script>
+</body>
+</html>
